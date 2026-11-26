@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens pulled from the Figma file "khudebiggani-website-new"
+ * (node 71:2753 — landing page, 1920px artboard, 1440px content column).
+ */
+@theme {
+  --font-sans: var(--font-hind-siliguri), "Hind Siliguri", system-ui, sans-serif;
+  --font-noto: var(--font-noto-bengali), "Noto Sans Bengali", sans-serif;
+
+  /* Brand */
+  --color-brand-orange: #f76e48; /* primary CTA buttons */
+  --color-brand-coral: #ef5e36; /* headings / stats accents */
+  --color-brand-blue: #0060ff; /* links, active filter, XP */
+  --color-brand-navy: #1e40af; /* nav pill, study panel, footer */
+  --color-brand-yellow: #f9d30c;
+  --color-brand-green: #58c667;
+
+  /* Text */
+  --color-ink: #040404;
+  --color-body: #47524d;
+  --color-muted: #667793;
+
+  /* Topic badges */
+  --color-topic-biology: #f9d30c; /* প্রাণিবিজ্ঞান */
+  --color-topic-physics: #3ef599; /* পদার্থবিজ্ঞান */
+  --color-topic-body: #ffa073; /* শরীরবিজ্ঞান */
+  --color-topic-robotics: #b6ff89; /* রোবোটিক্স */
+
+  /* Article page (Figma 71:2413) */
+  --color-brand-deep: #102c83; /* article intro band */
+  --color-heading: #101841; /* article headings */
+  --color-copy: #3d485c; /* article body text */
+  --color-subtle: #68758a; /* captions, meta, counts */
+  --color-line: #dfe8f4; /* borders, inactive TOC bars */
+  --color-tint-blue: #e8f2ff;
+  --color-tint-sky: #f5f9ff;
+  --color-tint-yellow: #fffadf;
+  --color-tint-green: #edffe2;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-wheel: wheel 160s linear infinite;
+  --animate-fade-in: fade-in 0.5s var(--ease-out-soft) both;
+
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -10px;
+    }
+  }
+
+  @keyframes wheel {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  @keyframes shake {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    25% {
+      translate: -6px 0;
+    }
+    75% {
+      translate: 6px 0;
+    }
+  }
+
+  @keyframes pulse-ring {
+    from {
+      scale: 1;
+      opacity: 0.7;
+    }
+    to {
+      scale: 1.9;
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scroll-reveal (see components/ui/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  translate: 0 32px;
+  transition:
+    opacity 0.8s var(--ease-out-soft),
+    translate 0.8s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-visible="true"] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
